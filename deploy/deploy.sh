@@ -36,8 +36,8 @@ if [ -z "$target" ]; then
   exit 1
 fi
 
-# The tag the bot runs lives in .env, next to DISCORD_GUILD_ID (outside git): a plain
-# `docker compose up -d` (plexbot.service, a restart by hand) then runs the deployed image.
+# The tag the bot runs lives in .env (outside git): a plain `docker compose up -d`
+# (plexbot.service, a restart by hand) then runs the deployed image.
 running_tag=$(sed -n 's/^IMAGE_TAG=//p' .env)
 set_tag() {
   sed -i '/^IMAGE_TAG=/d' .env

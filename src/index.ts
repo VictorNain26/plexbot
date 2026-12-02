@@ -42,7 +42,6 @@ async function main(): Promise<void> {
     plex,
     store,
     log,
-    guildId: config.guildId,
     libraries,
     defaultVolume: config.defaultVolume,
     idleTimeoutMs: config.idleTimeoutMs,
@@ -56,31 +55,28 @@ async function main(): Promise<void> {
   });
 
   async function onReady(c: Client<true>): Promise<void> {
-    const guild = await c.guilds.fetch(config.guildId).catch(() => undefined);
-    if (!guild) {
-      log.fatal({ guildId: config.guildId }, 'the bot is not in its guild: invite it first');
-      process.exit(1);
-    }
-    // Guild commands apply at once, unlike global ones.
-    await guild.commands.set(commandDefinitions(libraries));
-    log.info({ user: c.user.tag, guild: guild.name }, 'ready');
+    await c.application.commands.set(commandDefinitions(libraries));
+    const guilds = [...c.guilds.cache.values()];
+    log.info({ user: c.user.tag, guilds: guilds.length }, 'ready');
 
-    const saved = store.load(guild.id);
-    if (saved) {
-      const voice = guild.channels.cache.get(saved.voiceChannelId);
-      const text = guild.channels.cache.get(saved.textChannelId);
-      if (voice?.isVoiceBased() && text?.isSendable()) {
-        await bot
-          .session(guild)
-          .restore(saved, voice, text)
-          .then(() => {
-            log.info({ tracks: saved.items.length }, 'session restored');
-          })
-          .catch((err: unknown) => {
-            log.warn({ err: (err as Error).message }, 'cannot restore the session');
-          });
-      } else {
-        store.delete(guild.id);
+    for (const guild of guilds) {
+      const saved = store.load(guild.id);
+      if (saved) {
+        const voice = guild.channels.cache.get(saved.voiceChannelId);
+        const text = guild.channels.cache.get(saved.textChannelId);
+        if (voice?.isVoiceBased() && text?.isSendable()) {
+          await bot
+            .session(guild)
+            .restore(saved, voice, text)
+            .then(() => {
+              log.info({ guild: guild.id, tracks: saved.items.length }, 'session restored');
+            })
+            .catch((err: unknown) => {
+              log.warn({ guild: guild.id, err: (err as Error).message }, 'cannot restore the session');
+            });
+        } else {
+          store.delete(guild.id);
+        }
       }
     }
   }
