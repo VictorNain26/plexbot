@@ -38,7 +38,6 @@ export interface BotDeps {
   readonly plex: PlexClient;
   readonly store: Store;
   readonly log: Logger;
-  readonly guildId: string;
   readonly libraries: readonly Library[];
   readonly defaultVolume: number;
   readonly idleTimeoutMs: number;
@@ -94,8 +93,8 @@ export class Bot {
 
   async handle(i: Interaction): Promise<void> {
     try {
-      if (!i.inCachedGuild() || i.guildId !== this.#d.guildId) {
-        if (i.isRepliable()) throw new UserError('Ce bot ne sert que sur son serveur.');
+      if (!i.inCachedGuild()) {
+        if (i.isRepliable()) throw new UserError('Utilise-moi depuis un serveur Discord.');
         return;
       }
       if (i.isAutocomplete()) await this.#autocomplete(i);

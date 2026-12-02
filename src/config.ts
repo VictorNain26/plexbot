@@ -1,10 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { z } from 'zod';
 
-const snowflake = z.string().regex(/^[0-9]{17,20}$/, 'a Discord id (17 to 20 digits)');
-
 const envSchema = z.object({
-  DISCORD_GUILD_ID: snowflake,
   PLEX_URL: z.url(),
   // Docker secrets (compose `secrets:`): files, never environment variables.
   DISCORD_TOKEN_FILE: z.string().default('/run/secrets/discord_token'),
@@ -17,7 +14,6 @@ const envSchema = z.object({
 });
 
 export interface Config {
-  readonly guildId: string;
   readonly discordToken: string;
   readonly plex: { readonly url: string; readonly token: string; readonly clientId: string };
   readonly dataDir: string;
@@ -51,7 +47,6 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
   }
   const e = parsed.data;
   return {
-    guildId: e.DISCORD_GUILD_ID,
     discordToken: secret(e.DISCORD_TOKEN_FILE, 'Discord token'),
     plex: { url: e.PLEX_URL, token: secret(e.PLEX_TOKEN_FILE, 'Plex token'), clientId: e.PLEX_CLIENT_ID },
     dataDir: e.DATA_DIR,

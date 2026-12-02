@@ -159,7 +159,6 @@ describe('loadConfig', () => {
   writeFileSync(join(dir, 'plex'), 'plex-secret');
   writeFileSync(join(dir, 'empty'), '  \n');
   const env = {
-    DISCORD_GUILD_ID: '1383891124481163485',
     PLEX_URL: 'http://172.30.0.1:32400',
     DISCORD_TOKEN_FILE: join(dir, 'discord'),
     PLEX_TOKEN_FILE: join(dir, 'plex'),
@@ -170,10 +169,10 @@ describe('loadConfig', () => {
     expect(c.discordToken).toBe('discord-secret');
     expect(c.plex.token).toBe('plex-secret');
     expect(c.defaultVolume).toBe(100);
+    expect(() => loadConfig({ ...env, DISCORD_GUILD_ID: 'obsolete' })).not.toThrow();
   });
 
   it('names a wrong setting without printing any secret', () => {
-    expect(() => loadConfig({ ...env, DISCORD_GUILD_ID: 'abc' })).toThrow(/DISCORD_GUILD_ID/);
     expect(() => loadConfig({ ...env, PLEX_TOKEN_FILE: join(dir, 'empty') })).toThrow(/is empty/);
     expect(() => loadConfig({ ...env, PLEX_TOKEN_FILE: join(dir, 'missing') })).toThrow(/ENOENT/);
     try {
