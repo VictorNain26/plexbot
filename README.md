@@ -40,9 +40,9 @@ npm run check      # format, lint, types, tests
 npm run mutation   # mutation testing (Stryker), seuil 80 %
 ```
 
-`package.json` force `minimatch` 11.0.9 sous Stryker (`overrides`) : Stryker 10.1.1 tire la 10.2, touchée
-par [GHSA-g3hv-75wg-m249](https://github.com/advisories/GHSA-g3hv-75wg-m249). À retirer quand une version
-de Stryker demandera une `minimatch` corrigée.
+`package.json` force `minimatch` 11.0.10 ou plus sous Stryker (`overrides`) : Stryker, 10.2.0 comprise, tire
+la 10.2, touchée par [GHSA-g3hv-75wg-m249](https://github.com/advisories/GHSA-g3hv-75wg-m249). À retirer
+quand une version de Stryker demandera une `minimatch` corrigée.
 
 ## Installer sur un serveur Discord
 
