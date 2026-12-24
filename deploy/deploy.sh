@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Promotes origin/main onto the running bot when it moves. Run by plexbot-deploy.timer
-# (victorserv repo, roles/plexbot); safe to run by hand.
+# Promotes origin/main onto the running bot when it moves. Run on demand by
+# plexbot-deploy.service (victorserv repo, roles/plexbot); safe to run by hand.
 #
 # A commit is promoted once its CI published its image (job « Publish image »). The image is
 # pulled by the commit's tag, and started only once its provenance verifies: built by ci.yml on
