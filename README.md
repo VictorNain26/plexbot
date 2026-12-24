@@ -58,7 +58,7 @@ l'instance du bot.
 ## Déployer (victorserv)
 
 Le serveur ne construit rien : la CI publie `ghcr.io/victornain26/plexbot:sha-<commit>` avec une
-attestation de provenance, et `deploy/deploy.sh` (lancé par `plexbot-deploy.timer`, rôle
+attestation de provenance, et `deploy/deploy.sh` (lancé à la demande par `plexbot-deploy.service`, rôle
 `plexbot` de victorserv) l'installe une fois vérifiée. À côté de `compose.yaml`, hors git :
 
 - `.env` : `IMAGE_TAG` que `deploy.sh` écrit ;
